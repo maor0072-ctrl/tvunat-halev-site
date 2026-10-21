@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>השאירו פרטים | [שם העסק]</title>
+<meta name="description" content="השאירו שם וטלפון ואחזור אליכם לשיחת היכרות קצרה, ללא עלות. מנדלסון 11, פתח תקווה.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html">
+      <span class="brand-name">[שם העסק]</span>
+      <span class="brand-sub">אנג'לה אסליזדה · יועצת משפחתית וזוגית</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">תפריט</button>
+    <nav id="nav" class="nav" aria-label="ראשי">
+      <a href="horut.html">הורות</a>
+      <!-- זוגיות ושלום עם עצמי ייכנסו לתפריט כשהעמודים שלהם ייבנו (שלב 2) -->
+      <a href="irgunim.html">לארגונים</a>
+      <a href="odot.html">אודות</a>
+      <a class="btn btn-small" href="kesher.html#form" aria-current="page">השאירו פרטים ואחזור אליכם</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap narrow">
+    <h1>השאירו פרטים ואחזור אליכם</h1>
+    <p class="lead">שיחת היכרות של כעשר דקות, ללא עלות וללא התחייבות.</p>
+  </div>
+</section>
+
+<section class="calm">
+  <div class="wrap">
+    <form class="lead" id="form" data-endpoint="" data-whatsapp="" novalidate>
+      <label for="f-name">שם</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-phone">טלפון</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
+      <label for="f-msg">משפט אחד על מה שקורה (לא חובה)</label>
+      <textarea id="f-msg" name="message"></textarea>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">השאירו פרטים ואחזור אליכם</button>
+      <p class="form-note">הפרטים מגיעים אליי בלבד.</p>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>איפה ומתי</h2>
+    <p><strong>הקליניקה:</strong> מנדלסון 11, פתח תקווה</p>
+    <p><strong>ימי מפגשים:</strong> בעיקר ביום ב׳ אחר הצהריים ובערב, וביום ד׳ מהבוקר ועד הערב. ביום ה׳ לעיתים רחוקות, וביום ו׳ אין מפגשים.</p>
+    <p>מפגש בזום אפשרי כשאין דרך אחרת, אבל רוב העבודה נעשית בחדר, כי יש דברים שרואים רק פנים אל פנים.</p>
+    
+  </div>
+</section>
+
+<script>
+(function () {
+  var f = document.getElementById('form');
+  var msg = f.querySelector('.form-msg');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = f.name.value.trim(), phone = f.phone.value.trim(), text = f.message.value.trim();
+    if (!name || !phone) { msg.textContent = 'צריך שם וטלפון כדי שאוכל לחזור אליכם.'; return; }
+    if (f.website.value) return;
+    var ep = f.dataset.endpoint, wa = f.dataset.whatsapp;
+    if (ep) {
+      msg.textContent = 'שולח...';
+      fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ name: name, phone: phone, message: text, page: location.pathname }) })
+        .then(function (r) { if (!r.ok) throw 0; f.reset(); msg.textContent = 'קיבלתי. אחזור אליכם בהקדם.'; })
+        .catch(function () { msg.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב בעוד רגע.'; });
+    } else if (wa) {
+      var body = 'שלום, אני ' + name + ' (' + phone + ').' + (text ? ' ' + text : '');
+      location.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(body);
+    } else {
+      msg.textContent = 'הטופס עדיין לא מחובר.';
+    }
+  });
+})();
+</script>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <strong>[שם העסק]</strong><br>
+      ייעוץ משפחתי וזוגי · אנג'לה אסליזדה<br>
+      מנדלסון 11, פתח תקווה
+    </div>
+    <div>
+      <a href="kesher.html#form">השאירו פרטים ואחזור אליכם</a>
+      
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelector('.menu-btn').addEventListener('click', function () {
+  var nav = document.getElementById('nav');
+  var open = nav.classList.toggle('open');
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אודות אנג'לה אסליזדה | [שם העסק]</title>
+<meta name="description" content="שלושים שנה במערכת החינוך, הכשרה תלת-שנתית במכון שינוי, והסמכה כמנחת הורים מטעם משרד החינוך.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html">
+      <span class="brand-name">[שם העסק]</span>
+      <span class="brand-sub">אנג'לה אסליזדה · יועצת משפחתית וזוגית</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">תפריט</button>
+    <nav id="nav" class="nav" aria-label="ראשי">
+      <a href="horut.html">הורות</a>
+      <!-- זוגיות ושלום עם עצמי ייכנסו לתפריט כשהעמודים שלהם ייבנו (שלב 2) -->
+      <a href="irgunim.html">לארגונים</a>
+      <a href="odot.html" aria-current="page">אודות</a>
+      <a class="btn btn-small" href="kesher.html#form">השאירו פרטים ואחזור אליכם</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap split">
+    <div>
+      <h1>אנג'לה אסליזדה</h1>
+      <p class="lead">יועצת משפחתית וזוגית. שלושים שנה במערכת החינוך.</p>
+      <p>ראיתי אלפי ילדים ומאות משפחות לפני שראיתי את המשפחה שלכם. זה לא הופך את מה שקורה אצלכם לקל, אבל זה אומר שאני לא מגששת.</p>
+    </div>
+    <!-- מקום שמור לתמונה. לא להעלות תמונה עד שאנג'לה תאשר אותה (הודעה מסשן „בינת הלב"). -->
+    <div class="photo-slot" aria-hidden="true">כאן תבוא תמונה</div>
+  </div>
+</section>
+
+<section class="calm">
+  <div class="wrap narrow">
+    <h2>ההכשרה</h2>
+    <ul class="list">
+      <li>בוגרת התכנית התלת-שנתית לפסיכותרפיה משפחתית וזוגית אינטגרטיבית, מכון שינוי</li>
+      <li>מנחת הורים מוסמכת מטעם משרד החינוך</li>
+      <li>תואר ראשון ותואר שני בייעוץ חינוכי</li>
+      <li>מגשרת מוסמכת מטעם בתי המשפט</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>שלושים שנה במערכת החינוך</h2>
+    <p>הדרכה מחוזית מטעם שפ"י בתחומי חירום, משבר ואובדנות, וריכוז מגמת ייעוץ חינוכי. השנים האלה לימדו אותי לזהות מה קורה בבית מתוך מה שרואים אצל הילד, ומה ההורים צריכים כדי לעמוד יחד מולו.</p>
+
+    <h2>מלמדת את מי שמלמד הורים</h2>
+    <p>היום אני גם מרצה בחוג להכשרת מנחות הורים.</p>
+    <!-- כאן ייכנסו דברים בכתב מתלמידות שהכשירה (אפיון, פרק 5). ממתין לה. -->
+  </div>
+</section>
+
+<section class="calm">
+  <div class="wrap narrow">
+    <h2>שלום עם עצמי, שלום עם אחרים, שלום בבית</h2>
+    <p>כשלאדם לא טוב עם עצמו, הוא משליך את זה על בן או בת הזוג. ואנשים מביאים לזוגיות קשרים לא פתורים עם דמויות משמעותיות, כמו ההורים, ומנסים לתקן אותם דרכה. לכן העבודה מתחילה לפעמים מהאדם עצמו, ממשיכה לזוג, ומגיעה לבית כולו.</p>
+    <a class="btn" href="kesher.html#form">השאירו פרטים ואחזור אליכם</a>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <strong>[שם העסק]</strong><br>
+      ייעוץ משפחתי וזוגי · אנג'לה אסליזדה<br>
+      מנדלסון 11, פתח תקווה
+    </div>
+    <div>
+      <a href="kesher.html#form">השאירו פרטים ואחזור אליכם</a>
+      
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelector('.menu-btn').addEventListener('click', function () {
+  var nav = document.getElementById('nav');
+  var open = nav.classList.toggle('open');
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+</body>
+</html>

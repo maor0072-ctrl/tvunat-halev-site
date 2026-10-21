@@ -1,0 +1,23 @@
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <strong>{{NAME}}</strong><br>
+      ייעוץ משפחתי וזוגי · {{OWNER}}<br>
+      {{ADDRESS}}
+    </div>
+    <div>
+      <a href="kesher.html#form">השאירו פרטים ואחזור אליכם</a>
+      <!--IF whatsapp--><br><a href="https://wa.me/{{WHATSAPP}}">וואטסאפ</a><!--END-->
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelector('.menu-btn').addEventListener('click', function () {
+  var nav = document.getElementById('nav');
+  var open = nav.classList.toggle('open');
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+</body>
+</html>

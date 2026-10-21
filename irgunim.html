@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סדנאות והרצאות לארגונים | [שם העסק]</title>
+<meta name="description" content="סדנאות והרצאות להורים עובדים: נושא אחד, מועד אחד, עד 25 משתתפים.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html">
+      <span class="brand-name">[שם העסק]</span>
+      <span class="brand-sub">אנג'לה אסליזדה · יועצת משפחתית וזוגית</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">תפריט</button>
+    <nav id="nav" class="nav" aria-label="ראשי">
+      <a href="horut.html">הורות</a>
+      <!-- זוגיות ושלום עם עצמי ייכנסו לתפריט כשהעמודים שלהם ייבנו (שלב 2) -->
+      <a href="irgunim.html" aria-current="page">לארגונים</a>
+      <a href="odot.html">אודות</a>
+      <a class="btn btn-small" href="kesher.html#form">השאירו פרטים ואחזור אליכם</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap narrow">
+    <h1>סדנאות והרצאות להורים עובדים</h1>
+    <p class="lead">סדנה בת שעתיים, עד 25 משתתפים, נושא אחד, מועד אחד. במשרדי הארגון.</p>
+    <a class="btn" href="kesher.html#form">השאירו פרטים ואחזור אליכם</a>
+  </div>
+</section>
+
+<section class="calm">
+  <div class="wrap narrow">
+    <h2>נושאים מוכנים</h2>
+    <!-- טיוטה: הנושאים ממתינים לאישור אנג'לה. -->
+    <ul class="list">
+      <li><strong>כשההורים לא מסכימים על החינוך</strong> - איך עומדים יחד מול הילדים גם כששני ההורים חושבים אחרת.</li>
+      <li><strong>מריבות בין אחים</strong> - מה ההורים יכולים לעשות, ומה כדאי שיפסיקו לעשות.</li>
+      <li><strong>זוגיות אחרי ילדים</strong> - כשבני הזוג נהיים שותפים לניהול בית, ואיך חוזרים להיות זוג.</li>
+      <li><strong>גבולות בלי צעקות</strong> - לשמור על הסמכות של ההורה בלי להגיע לפיצוץ.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>מה כלול</h2>
+    <ul class="list">
+      <li>שיחת תיאום מקדימה עם איש הקשר בארגון, כדי להתאים את הנושא לעובדים</li>
+      <li>הסדנה עצמה, עם זמן לשאלות</li>
+    </ul>
+
+    <h2>מה נדרש מהמזמינים</h2>
+    <ul class="list">
+      <li>חדר שקט ומקרן</li>
+      <li>מספר משוער של משתתפים ושני מועדים אפשריים</li>
+    </ul>
+
+    <h2>מי מעבירה</h2>
+    <p>אנג'לה אסליזדה, יועצת משפחתית וזוגית. שלושים שנה במערכת החינוך, כולל הדרכה מחוזית מטעם שפ"י, הסמכה כמנחת הורים מטעם משרד החינוך, ומרצה בחוג להכשרת מנחות הורים.</p>
+    <!-- כאן ייכנסו דברים בכתב מתלמידות שהכשירה. ממתין לה. -->
+    <a class="btn" href="kesher.html#form">השאירו פרטים ואחזור אליכם</a>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <strong>[שם העסק]</strong><br>
+      ייעוץ משפחתי וזוגי · אנג'לה אסליזדה<br>
+      מנדלסון 11, פתח תקווה
+    </div>
+    <div>
+      <a href="kesher.html#form">השאירו פרטים ואחזור אליכם</a>
+      
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelector('.menu-btn').addEventListener('click', function () {
+  var nav = document.getElementById('nav');
+  var open = nav.classList.toggle('open');
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+</body>
+</html>

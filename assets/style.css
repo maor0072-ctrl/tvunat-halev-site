@@ -1,0 +1,102 @@
+/* שלד האתר. צבעים וגופנים זמניים עד שהלוגו של נועה לבקוביץ ייקבע - הם יושבים כאן בלבד. */
+:root {
+  --ink: #2b2622;
+  --soft: #5d554d;
+  --paper: #fbf8f4;
+  --card: #ffffff;
+  --line: #e7dfd5;
+  --accent: #9a4f3c;      /* טרקוטה */
+  --accent-ink: #ffffff;
+  --calm: #eef1ea;        /* ירוק-אפרפר לרקע מקטעים */
+  --radius: 14px;
+  --wrap: 1080px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 18px/1.75 "Assistant", system-ui, sans-serif;
+  text-align: right;
+}
+h1, h2, h3 { font-family: "Frank Ruhl Libre", serif; line-height: 1.3; margin: 0 0 .6em; }
+h1 { font-size: clamp(30px, 5vw, 46px); }
+h2 { font-size: clamp(24px, 3.4vw, 32px); }
+h3 { font-size: 21px; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 22px; }
+.skip { position: absolute; right: -999px; }
+.skip:focus { right: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 10; }
+
+/* כותרת עליונה */
+.top { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.brand { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
+.brand-name { font-family: "Frank Ruhl Libre", serif; font-size: 24px; font-weight: 700; }
+.brand-sub { font-size: 14px; color: var(--soft); }
+.nav { display: flex; align-items: center; gap: 20px; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.nav a[aria-current="page"] { color: var(--accent); }
+.menu-btn { display: none; font: inherit; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px; }
+
+/* כפתורים */
+.btn {
+  display: inline-block; background: var(--accent); color: var(--accent-ink) !important;
+  text-decoration: none; font-weight: 700; padding: 14px 26px; border-radius: 999px;
+  border: 0; font: 700 18px "Assistant", sans-serif; cursor: pointer;
+}
+.btn-small { padding: 9px 18px; font-size: 16px; }
+.btn-ghost { background: transparent; color: var(--accent) !important; border: 2px solid var(--accent); }
+
+/* מקטעים */
+section { padding: 64px 0; }
+section.calm { background: var(--calm); }
+.hero { padding: 80px 0 64px; }
+.hero .lead { font-size: 21px; color: var(--soft); max-width: 640px; }
+.cred { font-size: 15px; color: var(--soft); margin-top: 26px; }
+.narrow { max-width: 720px; }
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.door {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px; text-decoration: none; color: var(--ink); display: block;
+}
+.door:hover { border-color: var(--accent); }
+.door h3 { color: var(--accent); }
+.door p { color: var(--soft); margin: 0; }
+.list { padding: 0; list-style: none; }
+.list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.photo-slot {
+  aspect-ratio: 3 / 4; max-width: 300px; border: 2px dashed var(--line); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center; color: var(--soft); font-size: 15px;
+  text-align: center; padding: 20px; background: var(--card);
+}
+.split { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: start; }
+
+/* טופס */
+form.lead { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; max-width: 560px; }
+form.lead label { display: block; font-weight: 600; margin: 14px 0 6px; }
+form.lead input, form.lead textarea {
+  width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--paper);
+}
+form.lead textarea { min-height: 96px; resize: vertical; }
+form.lead .btn { margin-top: 20px; width: 100%; }
+.form-note { font-size: 15px; color: var(--soft); margin-top: 12px; }
+.form-msg { margin-top: 14px; font-weight: 600; }
+.hp { position: absolute; right: -9999px; }
+
+/* תחתית */
+.foot { border-top: 1px solid var(--line); padding: 34px 0; font-size: 16px; color: var(--soft); }
+.foot-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .menu-btn { display: block; }
+  .nav { display: none; position: absolute; top: 72px; right: 0; left: 0; background: var(--paper);
+         flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); padding: 8px 22px 18px; }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .nav a.btn { margin-top: 14px; text-align: center; border: 0; }
+  .doors, .split { grid-template-columns: 1fr; }
+  section { padding: 48px 0; }
+  .hero { padding: 52px 0 44px; }
+}

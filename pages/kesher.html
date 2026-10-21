@@ -1,0 +1,59 @@
+<section class="hero">
+  <div class="wrap narrow">
+    <h1>השאירו פרטים ואחזור אליכם</h1>
+    <p class="lead">שיחת היכרות של כעשר דקות, ללא עלות וללא התחייבות.</p>
+  </div>
+</section>
+
+<section class="calm">
+  <div class="wrap">
+    <form class="lead" id="form" data-endpoint="{{LEAD_ENDPOINT}}" data-whatsapp="{{WHATSAPP}}" novalidate>
+      <label for="f-name">שם</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-phone">טלפון</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
+      <label for="f-msg">משפט אחד על מה שקורה (לא חובה)</label>
+      <textarea id="f-msg" name="message"></textarea>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">השאירו פרטים ואחזור אליכם</button>
+      <p class="form-note">הפרטים מגיעים אליי בלבד.</p>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>איפה ומתי</h2>
+    <p><strong>הקליניקה:</strong> {{ADDRESS}}</p>
+    <p><strong>ימי מפגשים:</strong> {{DAYS}}</p>
+    <p>מפגש בזום אפשרי כשאין דרך אחרת, אבל רוב העבודה נעשית בחדר, כי יש דברים שרואים רק פנים אל פנים.</p>
+    <!--IF whatsapp--><p><a class="btn btn-ghost" href="https://wa.me/{{WHATSAPP}}">לכתוב בוואטסאפ</a></p><!--END-->
+  </div>
+</section>
+
+<script>
+(function () {
+  var f = document.getElementById('form');
+  var msg = f.querySelector('.form-msg');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = f.name.value.trim(), phone = f.phone.value.trim(), text = f.message.value.trim();
+    if (!name || !phone) { msg.textContent = 'צריך שם וטלפון כדי שאוכל לחזור אליכם.'; return; }
+    if (f.website.value) return;
+    var ep = f.dataset.endpoint, wa = f.dataset.whatsapp;
+    if (ep) {
+      msg.textContent = 'שולח...';
+      fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ name: name, phone: phone, message: text, page: location.pathname }) })
+        .then(function (r) { if (!r.ok) throw 0; f.reset(); msg.textContent = 'קיבלתי. אחזור אליכם בהקדם.'; })
+        .catch(function () { msg.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב בעוד רגע.'; });
+    } else if (wa) {
+      var body = 'שלום, אני ' + name + ' (' + phone + ').' + (text ? ' ' + text : '');
+      location.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(body);
+    } else {
+      msg.textContent = 'הטופס עדיין לא מחובר.';
+    }
+  });
+})();
+</script>
