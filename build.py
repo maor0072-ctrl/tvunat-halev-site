@@ -7,7 +7,7 @@ header, nav and footer live in `_shell-head.html` / `_shell-foot.html`.
 
     py build/binat-halev-site/build.py
 
-**The business name is open.** It lives in ONE place - `SITE["name"]` below -
+*The business name is open.* It lives in ONE place - `SITE["name"]` below -
 and every page reaches it through `{{NAME}}`. When she decides, change that
 line, rebuild, and every page, title and footer follows. Never type the name
 into a page by hand.
@@ -24,14 +24,14 @@ SITE = {
     # שם העסק - פתוח. משתנה אחד, וכל האתר נגזר ממנו.
     "name": "תבונת הלב",
     "owner": "אנג'לה אסליזדה",
-    "title": "יועצת משפחתית וזוגית",
+    "title": "ייעוץ אישי, זוגי ומשפחתי · הנחיית הורים · סדנאות והרצאות",  # שורת העיסוק מהכרטיס, בקשתה 25.10
     "address": "מנדלסון 11, פתח תקווה",
-    # ימי הקליניקה, לשונה (18.10.2026). אין שעות מענה - לכן אין כפתור „התקשרו".
-    "days": "בעיקר ביום ב׳ אחר הצהריים ובערב, וביום ד׳ מהבוקר ועד הערב. ביום ה׳ לעיתים רחוקות, וביום ו׳ אין מפגשים.",
+    # ימי הקליניקה, לשונה (18.10.2026). אין שעות מענה - לכן אין כפתור "התקשרו".
+    "days": "בעיקר ביום ב' אחר הצהריים ובערב, וביום ד' מהבוקר ועד הערב. ביום ה' לעיתים רחוקות, וביום ו' אין מפגשים.",
     # ממתינים לה. ריק = מוסתר באתר.
     "whatsapp": "",        # ספרות בלבד, בפורמט בינלאומי: 9725XXXXXXXX
     "email": "",
-    "domain": "",          # ייכתב גם ל-CNAME כשייקבע
+    "domain": "tvunathalev.co.il",  # נרכש 25.10.2026; angelaaslizada.co.il תופנה אליו
     # כתובת שהטופס שולח אליה (Cloudflare Worker, כמו ב-reshimu-site/worker/lead.js).
     # ריק = הטופס פותח וואטסאפ עם הפרטים, ואם גם וואטסאפ ריק - מציג הודעה ואינו שולח.
     "lead_endpoint": "",
@@ -41,18 +41,24 @@ SITE = {
 PAGES = {
     "index.html": ("home", "{{NAME}} | ייעוץ משפחתי וזוגי - {{OWNER}}",
                    "ייעוץ משפחתי וזוגי לשני הורים שרוצים לחזור לדבר. פתח תקווה."),
-    "horut.html": ("horut", "כשאתם לא מסכימים על החינוך | {{NAME}}",
+    "horut.html": ("horut", "כשאתם לא מסכימים על החינוך | {{NAME}} - {{OWNER}}",
                    "אחד אומר לא, השני אומר כן, והילד למד מזמן למי לפנות. ייעוץ לשני ההורים, גם כשרק אחד מוכן לבוא."),
     "odot.html": ("odot", "אודות {{OWNER}} | {{NAME}}",
                   "שלושים שנה במערכת החינוך, הכשרה תלת-שנתית במכון שינוי, והסמכה כמנחת הורים מטעם משרד החינוך."),
-    "kesher.html": ("kesher", "השאירו פרטים | {{NAME}}",
+    "kesher.html": ("kesher", "השאירו פרטים | {{NAME}} - {{OWNER}}",
                     "השאירו שם וטלפון ואחזור אליכם לשיחת היכרות קצרה, ללא עלות. מנדלסון 11, פתח תקווה."),
-    "irgunim.html": ("irgunim", "סדנאות והרצאות לארגונים | {{NAME}}",
+    "zugiut.html": ("zugiut", "זוגיות | {{NAME}} - {{OWNER}}",
+                    "ייעוץ זוגי לשניים שרוצים להישאר ביחד: כשכל שיחה נגמרת בוויכוח, או כשכבר רק מנהלים בית."),
+    "shalom-im-atzmi.html": ("shalom", "שלום עם עצמי | {{NAME}} - {{OWNER}}",
+                    "מפגש אישי, בלי שאף אחד יישפט. לפעמים העבודה על הבית מתחילה מהאדם עצמו."),
+    "hora.html": ("hora", "הוראה והנחיית קבוצות | {{NAME}} - {{OWNER}}",
+                    "הכשרה והדרכה למנחות הורים ולמנחות קבוצות, ומה כתבו תלמידות."),
+    "irgunim.html": ("irgunim", "סדנאות והרצאות לארגונים | {{NAME}} - {{OWNER}}",
                      "סדנאות והרצאות להורים עובדים: נושא אחד, מועד אחד, עד 25 משתתפים."),
 }
 
 # עמודי השלב השני. קישור אליהם מפנה בינתיים לטופס, ולכן אין באתר קישור שבור.
-LATER = {"zugiut.html", "shalom-im-atzmi.html", "achim.html"}
+LATER = {"achim.html"}
 
 
 def esc(s) -> str:
@@ -86,7 +92,7 @@ def main():
     foot = (HERE / "_shell-foot.html").read_text(encoding="utf-8")
     for name, (active, title, desc) in PAGES.items():
         h = head.replace("{{PAGE_TITLE}}", title).replace("{{DESC}}", desc)
-        for key in ("home", "horut", "odot", "kesher", "irgunim"):
+        for key in ("home", "horut", "zugiut", "shalom", "hora", "odot", "kesher", "irgunim"):
             h = h.replace("{{NAV_%s}}" % key.upper(),
                           ' aria-current="page"' if key == active else "")
         body = (HERE / "pages" / name).read_text(encoding="utf-8")

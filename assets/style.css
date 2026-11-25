@@ -63,6 +63,10 @@ section.calm { background: var(--calm); }
 .door:hover { border-color: var(--accent); }
 .door h3 { color: var(--accent); }
 .door p { color: var(--soft); margin: 0; }
+.doors.two { grid-template-columns: repeat(2, 1fr); }
+.quote { margin: 0 0 22px; padding: 20px 24px; background: var(--card); border-right: 4px solid var(--accent); border-radius: var(--radius); }
+.quote p { margin: 0 0 8px; font-size: 19px; }
+.quote cite { font-style: normal; font-size: 15px; color: var(--soft); }
 .list { padding: 0; list-style: none; }
 .list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .photo-slot {
@@ -96,7 +100,7 @@ form.lead .btn { margin-top: 20px; width: 100%; }
   .nav.open { display: flex; }
   .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .nav a.btn { margin-top: 14px; text-align: center; border: 0; }
-  .doors, .split { grid-template-columns: 1fr; }
+  .doors, .doors.two, .split { grid-template-columns: 1fr; }
   section { padding: 48px 0; }
   .hero { padding: 52px 0 44px; }
 }
