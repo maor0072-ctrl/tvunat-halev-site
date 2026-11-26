@@ -74,6 +74,7 @@ section.calm { background: var(--calm); }
   display: flex; align-items: center; justify-content: center; color: var(--soft); font-size: 15px;
   text-align: center; padding: 20px; background: var(--card);
 }
+.portrait { display: block; width: 100%; max-width: 300px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
 .split { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: start; }
 
 /* טופס */
@@ -101,6 +102,7 @@ form.lead .btn { margin-top: 20px; width: 100%; }
   .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .nav a.btn { margin-top: 14px; text-align: center; border: 0; }
   .doors, .doors.two, .split { grid-template-columns: 1fr; }
+  .portrait { margin-inline: auto; }
   section { padding: 48px 0; }
   .hero { padding: 52px 0 44px; }
 }
