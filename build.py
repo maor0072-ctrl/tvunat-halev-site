@@ -37,6 +37,10 @@ SITE = {
     # כי workers.dev נחסם אצל חלק מהגולשים - לעבור ל-api.tvunathalev.co.il
     # כשהדומיין יהיה בקלאודפלייר. ריק = הטופס פותח וואטסאפ עם הפרטים.
     "lead_endpoint": "https://api.reshimu.co.il/tvunat",
+    # משובי תלמידות ומשתתפות (הוראה, אודות, ארגונים). כבוי עד שאנג'לה תכתוב
+    # שיש הסכמה של הכותבות - שאלה במכתב 96, 26.11.2026, לפי הערת המשקיף (9725).
+    # כשתאשר: True ולבנות מחדש. שום משוב לא עולה בכתובות שלה בלי זה.
+    "testimonials": False,
 }
 
 # קובץ -> (מפתח ניווט, כותרת, תיאור). רק חמשת עמודי השלב הראשון (אפיון, פרק 3).
@@ -54,7 +58,7 @@ PAGES = {
     "shalom-im-atzmi.html": ("shalom", "שלום עם עצמי | {{NAME}} - {{OWNER}}",
                     "מפגש אישי, בלי שאף אחד יישפט. לפעמים העבודה על הבית מתחילה מהאדם עצמו."),
     "hora.html": ("hora", "הוראה והנחיית קבוצות | {{NAME}} - {{OWNER}}",
-                    "הכשרה והדרכה למנחות הורים ולמנחות קבוצות, ומה כתבו תלמידות."),
+                    "הכשרה והדרכה למנחות הורים ולמנחות קבוצות."),
     "irgunim.html": ("irgunim", "סדנאות והרצאות לארגונים | {{NAME}} - {{OWNER}}",
                      "סדנאות והרצאות להורים עובדים: נושא אחד, מועד אחד, עד 25 משתתפים."),
 }
@@ -79,7 +83,7 @@ def fill(text: str) -> str:
     for later in LATER:
         text = text.replace(f'href="{later}"', 'href="kesher.html#form"')
     # מקטעים שתלויים בערך שעדיין חסר: <!--IF whatsapp--> ... <!--END-->
-    for key in ("whatsapp", "email"):
+    for key in ("whatsapp", "email", "testimonials"):
         start, end = f"<!--IF {key}-->", "<!--END-->"
         while start in text:
             a = text.index(start)
