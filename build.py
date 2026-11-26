@@ -31,7 +31,7 @@ SITE = {
     # ממתינים לה. ריק = מוסתר באתר.
     "whatsapp": "",        # ספרות בלבד, בפורמט בינלאומי: 9725XXXXXXXX
     "email": "",
-    "domain": "tvunathalev.co.il",  # נרכש 25.10.2026; angelaaslizada.co.il תופנה אליו
+    "domain": "",  # tvunathalev.co.il (נרכש 25.10.2026) - נכתב רק כששרתי השם מחוברים; CNAME מוקדם מפנה את תצוגת github.io לכתובת שעוד לא עובדת
     # כתובת שהטופס שולח אליה (Cloudflare Worker, כמו ב-reshimu-site/worker/lead.js).
     # ריק = הטופס פותח וואטסאפ עם הפרטים, ואם גם וואטסאפ ריק - מציג הודעה ואינו שולח.
     "lead_endpoint": "",
